@@ -26,11 +26,11 @@ export function DiwaliAnnouncement() {
         </span>
 
         <p className="rch-diwali-message">
-          <strong>DIWALI SPECIAL</strong>
+          <strong>New Year SPECIAL</strong>
           <span className="rch-diwali-separator">|</span>
           Get <strong>20% OFF</strong> on every product
           <span className="rch-diwali-code">
-            Code: <strong>DIWALI20</strong>
+            Code: <strong>NEWYEAR20</strong>
           </span>
         </p>
 
