@@ -1,3 +1,4 @@
+import {pageMeta, hasCatalogFilters} from '~/lib/seo';
 // import {useLoaderData} from 'react-router';
 // import {getPaginationVariables} from '@shopify/hydrogen';
 // import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
@@ -143,14 +144,16 @@ import {ProductItem} from '~/components/ProductItem';
 import {Form, useLoaderData, Link} from 'react-router';
 import {useEffect, useState} from 'react';
 
-export const meta = () => [
-  {title: 'Shop All | Resin Craft Home'},
-  {
-    name: 'description',
-    content:
-      'Explore handcrafted resin home decor, personalized gifts, pooja accessories, and more at Resin Craft Home.',
-  },
-];
+export const meta = ({location}) => {
+  const filtered = hasCatalogFilters(location.search);
+  return pageMeta({
+    location,
+    title: 'Shop All Handmade Resin Products',
+    description: 'Explore handcrafted resin home decor, personalized gifts, pooja accessories, and more at Resin Craft Home.',
+    paginated: !filtered,
+    noindex: filtered,
+  });
+};
 
 export async function loader({context, request}) {
   const {storefront} = context;

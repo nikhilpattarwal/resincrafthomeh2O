@@ -8,7 +8,8 @@ export async function loader({request, params, context: {storefront}}) {
     storefront,
     request,
     params,
-    locales: ['EN-US', 'EN-CA', 'FR-CA'],
+    // The live store serves India only; add alternates when those locales are launched.
+    locales: [],
     getLink: ({type, baseUrl, handle, locale}) => {
       if (!locale) return `${baseUrl}/${type}/${handle}`;
       return `${baseUrl}/${locale}/${type}/${handle}`;

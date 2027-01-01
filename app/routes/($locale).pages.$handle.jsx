@@ -1,3 +1,4 @@
+import {pageMeta} from '~/lib/seo';
 
 import {useLoaderData} from 'react-router';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
@@ -5,14 +6,13 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = ({data}) => {
-  const title = data?.page?.seo?.title || data?.page?.title || 'Information';
-  const description = data?.page?.seo?.description;
-
-  return [
-    {title: `${title} | Resin Craft Home`},
-    ...(description ? [{name: 'description', content: description}] : []),
-  ];
+export const meta = ({data, location, error}) => {
+  const page = data?.page;
+  if (error || !page) return [{title: 'Page not found | Resin Craft Home'}];
+  const title = /[\p{L}\p{N}]/u.test(page.title)
+    ? page.title
+    : (page.handle || 'Information').split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  return pageMeta({location, title, seo: page.seo, description: page.body});
 };
 
 /**

@@ -1,5 +1,7 @@
+import {pageMeta, productStructuredData} from '~/lib/seo';
+import {SeoJsonLd} from '~/components/SeoJsonLd';
 
-import {Link, useLoaderData} from 'react-router';
+import {Link, useLoaderData, useLocation} from 'react-router';
 import {
   getSelectedProductOptions,
   Analytics,
@@ -16,22 +18,16 @@ import {ProductGallery} from '~/components/ProductGallery';
 import {RecommendedProducts} from '~/components/RecommendedProducts';
 
 
-export const meta = ({data}) => {
+export const meta = ({data, location, error}) => {
   const product = data?.product;
-  return [
-    {title: product ? `${product.title} | Resin Craft Home` : 'Shop | Resin Craft Home'},
-    {
-      name: 'description',
-      content:
-        product?.seo?.description ||
-        product?.description ||
-        'Thoughtfully handcrafted resin keepsakes from Resin Craft Home.',
-    },
-    {
-      rel: 'canonical',
-      href: product ? `/products/${product.handle}` : '/',
-    },
-  ];
+  if (error || !product) return [{title: 'Product not found | Resin Craft Home'}];
+  return pageMeta({
+    location,
+    title: product.title,
+    seo: product.seo,
+    description: product.description,
+    image: product.selectedOrFirstAvailableVariant?.image || product.images?.nodes?.[0],
+  });
 };
 
 export async function loader(args) {
@@ -132,9 +128,11 @@ export default function Product() {
   } = product;
 
   const isAvailable = selectedVariant?.availableForSale;
+  const location = useLocation();
 
   return (
     <main className="rch-product-page">
+      <SeoJsonLd data={productStructuredData(product, selectedVariant, location)} />
 <nav className="rch-breadcrumb" aria-label="Breadcrumb">
   <Link to="/">Home</Link>
   <span aria-hidden="true">/</span>
@@ -690,6 +688,18 @@ const PRODUCT_FRAGMENT = `#graphql
     seo {
       description
       title
+    }
+    seoVariants: variants(first: 100) {
+      nodes {
+        id
+        title
+        sku
+        availableForSale
+        image { url }
+        price { amount currencyCode }
+        selectedOptions { name value }
+      }
+      pageInfo { hasNextPage }
     }
   }
   ${PRODUCT_VARIANT_FRAGMENT}

@@ -1,3 +1,4 @@
+import {pageMeta} from '~/lib/seo';
 import {redirect, useLoaderData} from 'react-router';
 import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
@@ -7,8 +8,18 @@ import {ProductItem} from '~/components/ProductItem';
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = ({data}) => {
-  return [{title: `Hydrogen | ${data?.collection.title ?? ''} Collection`}];
+export const meta = ({data, location, error}) => {
+  const collection = data?.collection;
+  if (error || !collection) return [{title: 'Collection not found | Resin Craft Home'}];
+  return pageMeta({
+    location,
+    seo: collection.seo,
+    title: collection.title,
+    description: collection.description,
+    fallbackDescription: `Explore ${collection.title} at Resin Craft Home. Browse thoughtful, handcrafted resin creations and gifts.`,
+    image: collection.image,
+    paginated: true,
+  });
 };
 
 /**
@@ -147,6 +158,8 @@ const COLLECTION_QUERY = `#graphql
       handle
       title
       description
+      seo { title description }
+      image { url altText }
       products(
         first: $first,
         last: $last,
