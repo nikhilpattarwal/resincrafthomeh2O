@@ -1,3 +1,4 @@
+import {pageMeta} from '~/lib/seo';
 import {useLoaderData} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
@@ -5,8 +6,16 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = ({data}) => {
-  return [{title: `Hydrogen | ${data?.article.title ?? ''} article`}];
+export const meta = ({data, location, error}) => {
+  const article = data?.article;
+  if (error || !article) return [{title: 'Article not found | Resin Craft Home'}];
+  return pageMeta({
+    location,
+    seo: article.seo,
+    title: article.title,
+    description: article.contentHtml,
+    image: article.image,
+  });
 };
 
 /**

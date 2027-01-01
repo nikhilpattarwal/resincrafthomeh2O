@@ -1,3 +1,4 @@
+import {pageMeta} from '~/lib/seo';
 import {Link, useLoaderData} from 'react-router';
 import {getPaginationVariables} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
@@ -5,9 +6,12 @@ import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = () => {
-  return [{title: `Hydrogen | Blogs`}];
-};
+export const meta = ({location}) => pageMeta({
+  location,
+  title: 'Journal & Resin Craft Stories',
+  description: 'Explore updates, stories and inspiration from Resin Craft Home, our handmade resin gifts and meaningful keepsakes.',
+  paginated: true,
+});
 
 /**
  * @param {Route.LoaderArgs} args

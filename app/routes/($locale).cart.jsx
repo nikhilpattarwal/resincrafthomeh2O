@@ -6,7 +6,7 @@ import {CartMain} from '~/components/CartMain';
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
-  return [{title: `Hydrogen | Cart`}];
+  return [{title: 'Cart | Resin Craft Home'}, {name: 'robots', content: 'noindex,follow'}];
 };
 
 /**

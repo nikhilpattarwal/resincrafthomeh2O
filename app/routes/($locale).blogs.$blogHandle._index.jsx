@@ -1,3 +1,4 @@
+import {pageMeta} from '~/lib/seo';
 import {Link, useLoaderData} from 'react-router';
 import {Image, getPaginationVariables} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
@@ -6,8 +7,16 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = ({data}) => {
-  return [{title: `Hydrogen | ${data?.blog.title ?? ''} blog`}];
+export const meta = ({data, location, error}) => {
+  const blog = data?.blog;
+  if (error || !blog) return [{title: 'Journal not found | Resin Craft Home'}];
+  return pageMeta({
+    location,
+    seo: blog.seo,
+    title: blog.title === 'News' ? 'News & Resin Craft Stories' : blog.title,
+    fallbackDescription: 'Explore updates and stories from Resin Craft Home, our handmade resin gifts and meaningful keepsakes.',
+    paginated: true,
+  });
 };
 
 /**

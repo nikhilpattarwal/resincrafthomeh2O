@@ -1,10 +1,13 @@
+import {pageMeta} from '~/lib/seo';
 import {Link, useLoaderData} from 'react-router';
 
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = ({data}) => {
-  return [{title: `Hydrogen | ${data?.policy.title ?? ''}`}];
+export const meta = ({data, location, error}) => {
+  const policy = data?.policy;
+  if (error || !policy) return [{title: 'Policy not found | Resin Craft Home'}];
+  return pageMeta({location, title: policy.title, description: policy.body});
 };
 
 /**

@@ -1,3 +1,11 @@
+import {pageMeta} from '~/lib/seo';
+
+export const meta = ({location}) => pageMeta({
+  location,
+  title: 'Shop Resin Collections',
+  description: 'Explore Resin Craft Home collections for handmade resin home decor, wedding flower keepsakes, personalized gifts and accessories.',
+  paginated: true,
+});
 import {useLoaderData, Link} from 'react-router';
 import {getPaginationVariables, Image} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';

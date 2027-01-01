@@ -1,3 +1,5 @@
+import {pageMeta, SITE_NAME, SITE_ORIGIN} from '~/lib/seo';
+import {SeoJsonLd} from '~/components/SeoJsonLd';
 import {Await, useLoaderData, Link} from 'react-router';
 
 import {Suspense, useCallback, useEffect, useRef, useState} from 'react';
@@ -9,21 +11,11 @@ import {ProductItem} from '~/components/ProductItem';
 import {ResinProcess} from '~/components/ResinProcess';
 import InstagramReels from "../components/InstagramReels";
 
-export const meta = () => [
-
-  {title: 'Resin Craft Home | Handmade Gifts & Keepsakes'},
-
-  {
-
-    name: 'description',
-
-    content:
-
-      'Discover handcrafted resin keepsakes, botanical gifts, and personalized treasures made to last.',
-
-  },
-
-];
+export const meta = ({location}) => pageMeta({
+  location,
+  title: 'Handmade Resin Gifts & Varmala Preservation',
+  description: 'Shop handcrafted resin gifts, varmala and bouquet preservation, and personalized keepsakes made by Resin Craft Home in Kangra, Himachal Pradesh.',
+});
 
 export async function loader({context}) {
   const recommendedProducts = context.storefront
@@ -212,6 +204,13 @@ useEffect(() => {
   return (
 
     <main className="rch-home">
+      <SeoJsonLd data={{
+        '@context': 'https://schema.org/',
+        '@graph': [
+          {'@type': 'Organization', '@id': SITE_ORIGIN + '/#organization', name: SITE_NAME, url: SITE_ORIGIN + '/'},
+          {'@type': 'WebSite', '@id': SITE_ORIGIN + '/#website', name: SITE_NAME, url: SITE_ORIGIN + '/', publisher: {'@id': SITE_ORIGIN + '/#organization'}},
+        ],
+      }} />
 
       <ResinProcess />
 

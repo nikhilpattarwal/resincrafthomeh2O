@@ -1,3 +1,9 @@
+import {pageMeta} from '~/lib/seo';
+
+export const meta = ({location}) => pageMeta({
+  location, title: 'Store Policies',
+  description: 'Read Resin Craft Home store policies, including shipping, refunds and privacy.',
+});
 import {useLoaderData, Link} from 'react-router';
 
 /**
